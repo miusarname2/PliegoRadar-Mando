@@ -4,8 +4,8 @@ export const SITE = {
   name: 'Mandao',
   owner: 'Mandao',
   city: 'Bucaramanga, Colombia',
-  siteUrl: 'https://mandao.com',
-  email: 'oscar@mandao.com',
+  siteUrl: 'https://mandao.com.co',
+  email: 'oscar@mandao.com.co',
 
   // TODO: WhatsApp real, formato internacional sin "+" ni espacios (ej: '573151234567')
   whatsappNumber: '573000000000',

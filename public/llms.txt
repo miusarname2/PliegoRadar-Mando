@@ -15,6 +15,6 @@
 - Plan anual: paga 10 meses, lleva 12 (ahorro del 16,7%).
 
 ## Enlaces
-- Sitio web: https://pliegos.mandao.com/
-- Correo: oscar@mandao.com
-- Documentación extendida: https://pliegos.mandao.com/llms-full.txt
+- Sitio web: https://mandao.com.co/
+- Correo: oscar@mandao.com.co
+- Documentación extendida: https://mandao.com.co/llms-full.txt

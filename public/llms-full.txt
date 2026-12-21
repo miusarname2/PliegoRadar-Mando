@@ -1,4 +1,4 @@
-# Ficha de Producto: Mandao (pliegos.mandao.com)
+# Ficha de Producto: Mandao (mandao.com.co)
 
 ## 1. Identidad
 - **Nombre comercial:** Mandao (una herramienta de Mandao / OMAG)
@@ -19,6 +19,6 @@
 - **Formas de pago:** Transferencia bancaria, link de pago Wompi (PSE o tarjeta) o cuenta de cobro formal con RUT para documento soporte ante la DIAN. Sin cláusula de permanencia.
 
 ## 4. Contacto
-- Web: https://pliegos.mandao.com/
-- Correo: oscar@mandao.com
-- Privacidad (Ley 1581 de 2012): https://pliegos.mandao.com/privacidad
+- Web: https://mandao.com.co/
+- Correo: oscar@mandao.com.co
+- Privacidad (Ley 1581 de 2012): https://mandao.com.co/privacidad

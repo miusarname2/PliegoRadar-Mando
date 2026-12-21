@@ -1,6 +1,6 @@
 # Mandao
 
-Landing de `pliegos.mandao.com`. Astro + Tailwind CSS v4, sin CDN de estilos.
+Landing de `mandao.com.co`. Astro + Tailwind CSS v4, sin CDN de estilos.
 
 ## Antes de publicar
 
