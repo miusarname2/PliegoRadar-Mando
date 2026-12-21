@@ -1,0 +1,24 @@
+# Ficha de Producto: Mandao (pliegos.mandao.com)
+
+## 1. Identidad
+- **Nombre comercial:** Mandao (una herramienta de Mandao / OMAG)
+- **Ubicación:** Bucaramanga, Santander, Colombia
+- **Categoría:** Monitoreo y filtrado diario de licitaciones públicas (SECOP II)
+- **Público objetivo:** PyMEs y empresas proveedoras del Estado en Colombia (obras civiles, mantenimiento, dotaciones y EPP, ferretería industrial, insumos médicos, vigilancia, aseo, papelería y tecnología).
+
+## 2. Cómo funciona
+1. El cliente comparte su sector, departamentos de interés, códigos UNSPSC (o contratos previos) y rango de presupuesto.
+2. Cada mañana se consultan los procesos abiertos publicados en SECOP II (Datos Abiertos de Colombia Compra Eficiente).
+3. Se filtran los procesos relevantes y se envía antes de las 8:00 a. m. un resumen corto por WhatsApp y correo con enlace directo al proceso oficial.
+
+## 3. Precios y facturación en Colombia
+- **Prueba piloto:** 7 días gratis sin tarjeta de crédito.
+- **Plan Básico:** $89.000 COP/mes ($890.000/año).
+- **Plan Pro:** $149.000 COP/mes ($1.490.000/año). Cupo Fundador de lanzamiento: $99.000 COP/mes congelado 6 meses para las primeras 5 empresas.
+- **Plan Equipo:** $249.000 COP/mes ($2.490.000/año).
+- **Formas de pago:** Transferencia bancaria, link de pago Wompi (PSE o tarjeta) o cuenta de cobro formal con RUT para documento soporte ante la DIAN. Sin cláusula de permanencia.
+
+## 4. Contacto
+- Web: https://pliegos.mandao.com/
+- Correo: oscar@mandao.com
+- Privacidad (Ley 1581 de 2012): https://pliegos.mandao.com/privacidad

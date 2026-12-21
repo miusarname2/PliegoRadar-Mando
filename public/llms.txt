@@ -1,0 +1,20 @@
+# Mandao
+
+> Servicio colombiano de alertas diarias de licitaciones públicas de SECOP II. Filtra por códigos UNSPSC, departamento y cuantía de cada pyme y envía un resumen corto cada mañana por WhatsApp y correo.
+
+## Qué hace Mandao
+- Rastrea diariamente los procesos abiertos en Datos Abiertos de SECOP II (Colombia Compra Eficiente).
+- Filtra únicamente las convocatorias que coinciden con la actividad (códigos UNSPSC), ubicación y cuantía viable de la empresa cliente.
+- Entrega antes de las 8:00 a. m. un resumen corto por WhatsApp y correo: entidad, objeto en lenguaje claro, presupuesto oficial, fecha límite de ofertas, modalidad/requisitos clave y enlace directo al proceso en SECOP II.
+
+## Planes en Colombia (COP)
+- Prueba gratuita: 7 días sin tarjeta de crédito y con configuración asistida.
+- Básico: $89.000 COP/mes (hasta 10 resúmenes de pliegos/mes, 1 WhatsApp).
+- Pro: $149.000 COP/mes (hasta 30 resúmenes/mes, hasta 3 WhatsApps). Tarifa Fundador de lanzamiento: $99.000 COP/mes congelado por 6 meses para las primeras 5 empresas.
+- Equipo: $249.000 COP/mes (hasta 80 resúmenes/mes y soporte prioritario).
+- Plan anual: paga 10 meses, lleva 12 (ahorro del 16,7%).
+
+## Enlaces
+- Sitio web: https://pliegos.mandao.com/
+- Correo: oscar@mandao.com
+- Documentación extendida: https://pliegos.mandao.com/llms-full.txt

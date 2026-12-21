@@ -1,23 +1,121 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = 'Mandao: alertas diarias de SECOP II para tu empresa',
+  description = 'Cada mañana reviso SECOP II con tus códigos UNSPSC, departamento y presupuesto, y te mando un resumen corto por WhatsApp y correo antes de las 8 a. m.',
+  path = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(path, SITE.siteUrl).toString();
+const ogImageUrl = new URL('/og-image.png', SITE.siteUrl).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.siteUrl}/#organization`,
+      name: SITE.name,
+      url: SITE.siteUrl,
+      logo: `${SITE.siteUrl}/brand/mandao-isotipo.svg`,
+      email: SITE.email,
+      description:
+        'Servicio de monitoreo diario y filtrado de licitaciones públicas en SECOP II para pymes y proveedores del Estado en Colombia.',
+      areaServed: {
+        '@type': 'Country',
+        name: 'Colombia',
+      },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE.siteUrl}/#service`,
+      name: SITE.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, WhatsApp, Email',
+      url: SITE.siteUrl,
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'COP',
+        lowPrice: '89000',
+        highPrice: '249000',
+        offerCount: '3',
+      },
+      featureList: [
+        'Monitoreo diario en Datos Abiertos de SECOP II Colombia',
+        'Filtrado por códigos UNSPSC, departamento y rango de cuantía',
+        'Resumen corto por WhatsApp y correo antes de las 8:00 a. m.',
+        'Enlace directo al proceso oficial en SECOP II',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.siteUrl}/#website`,
+      url: SITE.siteUrl,
+      name: SITE.name,
+      inLanguage: 'es-CO',
+      publisher: {
+        '@id': `${SITE.siteUrl}/#organization`,
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="licitaciones SECOP II, alertas licitaciones Colombia, seguimiento SECOP II WhatsApp, contratar con el Estado Colombia, códigos UNSPSC, pliegos Colombia Compra Eficiente, Mandao"
+    />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#1b3a6b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mandao: alertas diarias de SECOP II en tu WhatsApp" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="help" href="/llms.txt" type="text/plain" title="Especificación Mandao" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Franklin:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="min-h-screen">
+    <slot />
+  </body>
+</html>

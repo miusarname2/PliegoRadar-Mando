@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+---
+
+<Layout
+  title="Política de Privacidad — Mandao"
+  description="Tratamiento de datos personales de Mandao conforme a la Ley 1581 de 2012 en Colombia."
+  path="/privacidad"
+>
+  <Navbar />
+  <main class="py-16 md:py-22">
+    <div class="wrap max-w-3xl">
+      <h1 class="h-section">Política de Privacidad</h1>
+      <p class="mt-3 text-[0.9rem] text-ink-muted">Última actualización: diciembre de 2026</p>
+
+      <div class="mt-8 space-y-6 text-[0.98rem] text-ink-soft leading-relaxed">
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">1. Responsable del tratamiento</h2>
+          <p>
+            {SITE.name} (operado bajo {SITE.owner}, {SITE.city}) es responsable de los datos de contacto suministrados a través de este sitio web y canales asociados. Puedes escribirnos en cualquier momento a <a href={`mailto:${SITE.email}`} class="link-underline">{SITE.email}</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">2. Qué datos recolectamos y para qué</h2>
+          <p>
+            Recolectamos únicamente la información que entregas voluntariamente al solicitar la prueba o una demostración: nombre de la empresa, nombre de contacto, correo electrónico, número de WhatsApp, sector de actividad y cobertura geográfica. Estos datos se usan exclusivamente para configurar tus alertas de SECOP II, enviarte los resúmenes solicitados y gestionar soporte o facturación.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">3. Confidencialidad</h2>
+          <p>
+            No vendemos, alquilamos ni compartimos tu base de datos ni tus criterios de búsqueda con terceros ni con otras empresas licitantes.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">4. Tus derechos (Habeas Data)</h2>
+          <p>
+            De acuerdo con la Ley 1581 de 2012 y el Decreto 1377 de 2013, puedes conocer, actualizar, rectificar o solicitar la supresión definitiva de tus datos enviando un correo a <a href={`mailto:${SITE.email}`} class="link-underline">{SITE.email}</a>. Atenderemos tu solicitud en un plazo máximo de 5 días hábiles.
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-10">
+        <a href="/" class="link-underline">← Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

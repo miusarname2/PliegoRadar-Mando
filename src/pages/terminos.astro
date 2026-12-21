@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+---
+
+<Layout
+  title="Términos del Servicio — Mandao"
+  description="Condiciones de uso del servicio de monitoreo y alertas de SECOP II de Mandao."
+  path="/terminos"
+>
+  <Navbar />
+  <main class="py-16 md:py-22">
+    <div class="wrap max-w-3xl">
+      <h1 class="h-section">Términos del Servicio</h1>
+      <p class="mt-3 text-[0.9rem] text-ink-muted">Última actualización: diciembre de 2026</p>
+
+      <div class="mt-8 space-y-6 text-[0.98rem] text-ink-soft leading-relaxed">
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">1. Naturaleza del servicio</h2>
+          <p>
+            {SITE.name} es un servicio informativo de monitoreo, filtrado y síntesis de procesos públicos publicados en Datos Abiertos de SECOP II (Colombia Compra Eficiente). Los resúmenes enviados por WhatsApp o correo tienen como propósito facilitar la revisión inicial y siempre incluyen el enlace al proceso oficial.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">2. Verificación en el portal oficial</h2>
+          <p>
+            Antes de presentar cualquier propuesta, adquirir pólizas o comprometer recursos, la empresa usuaria debe verificar directamente en la plataforma oficial SECOP II los pliegos definitivos, adendas, cronogramas y requisitos habilitantes. {SITE.name} no sustituye asesoría jurídica ni garantiza la adjudicación de contratos.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-semibold text-[1.35rem] text-ink mb-2">3. Prueba gratuita y cancelación</h2>
+          <p>
+            La prueba inicial de {SITE.trialDays} días es gratuita y no genera cobros automáticos. Los planes pagos se renuevan mes a mes (o de forma anual si el cliente elige dicha modalidad) sin cláusula de permanencia y pueden cancelarse antes del siguiente periodo escribiendo a <a href={`mailto:${SITE.email}`} class="link-underline">{SITE.email}</a> o por WhatsApp.
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-10">
+        <a href="/" class="link-underline">← Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

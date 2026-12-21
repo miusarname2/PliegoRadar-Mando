@@ -1,0 +1,38 @@
+---
+const sectors = [
+  { name: 'Obras civiles y construcción', unspsc: '7210 · 7212 · 7214', detail: 'Adecuaciones locativas, infraestructura, interventoría y obra pública.' },
+  { name: 'Dotaciones y EPP industrial', unspsc: '4618 · 5310', detail: 'Uniformes, calzado de seguridad, señalización y elementos de protección.' },
+  { name: 'Ferretería y suministros', unspsc: '2711 · 3116 · 4014', detail: 'Herramienta manual y eléctrica, válvulas, materiales y repuestos.' },
+  { name: 'Insumos médicos y laboratorio', unspsc: '4214 · 4218 · 4220', detail: 'Material quirúrgico, reactivos y equipos biomédicos para hospitales y ESE.' },
+  { name: 'Vigilancia y seguridad privada', unspsc: '9212', detail: 'Servicios de vigilancia fija, móvil, monitoreo y seguridad electrónica.' },
+  { name: 'Aseo, cafetería y mantenimiento', unspsc: '7611 · 7215 · 4010', detail: 'Aseo integral, climatización, mantenimiento preventivo y locativo.' },
+  { name: 'Papelería, oficina y tecnología', unspsc: '4412 · 4321 · 4322', detail: 'Equipos de cómputo, tóner, papelería institucional y soporte TI.' },
+];
+---
+
+<section class="py-16 md:py-20 border-b border-rule">
+  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <h2 class="h-section">Sectores que cubro</h2>
+      <p class="mt-4 text-ink-soft text-[0.98rem]">
+        ¿Vendes algo que no está en la lista? Escríbeme y armamos el filtro con los códigos UNSPSC de tu actividad.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 divide-y divide-rule border-y border-rule">
+      {sectors.map((s) => (
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline">
+          <div class="sm:col-span-5 font-display font-semibold text-[1.15rem] text-ink">
+            {s.name}
+          </div>
+          <div class="sm:col-span-3 font-mono text-[0.78rem] text-brand font-medium">
+            UNSPSC {s.unspsc}
+          </div>
+          <div class="sm:col-span-4 text-[0.9rem] text-ink-soft">
+            {s.detail}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

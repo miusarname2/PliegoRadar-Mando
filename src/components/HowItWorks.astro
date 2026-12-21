@@ -1,0 +1,36 @@
+---
+const steps = [
+  {
+    title: 'Me cuentas qué vendes',
+    body: 'Sector, departamentos donde trabajas, códigos UNSPSC (si no los tienes, con dos contratos que ya hayas ejecutado los saco) y el rango de presupuesto que te interesa. Son unos 10 minutos.',
+  },
+  {
+    title: 'Reviso SECOP II cada mañana',
+    body: 'Miro los procesos abiertos en las últimas 24 horas y dejo solo los que encajan con tu perfil.',
+  },
+  {
+    title: 'Decides desde el celular',
+    body: 'Antes de las 8 a. m. te llega el listado con entidad, cuantía, cierre, puntos a revisar y el enlace al expediente en SECOP II.',
+  },
+];
+---
+
+<section id="como-funciona" class="py-20 md:py-24 border-b border-rule">
+  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 class="h-section lg:sticky lg:top-24">Cómo funciona</h2>
+    </div>
+
+    <ol class="lg:col-span-8 divide-y divide-rule border-y border-rule">
+      {steps.map((step, i) => (
+        <li class="py-6 grid grid-cols-[2rem_1fr] gap-x-3">
+          <span class="font-mono text-[0.95rem] text-ink-muted pt-0.5">{i + 1}.</span>
+          <div>
+            <h3 class="font-display font-bold text-[1.2rem] text-ink">{step.title}</h3>
+            <p class="mt-1.5 text-ink-soft max-w-xl">{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

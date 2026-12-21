@@ -1,0 +1,116 @@
+---
+// Problem vs. Solution comparison component for Mandao
+---
+
+<section id="casos-de-uso" class="py-20 bg-surface">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="font-headline text-display-lg-mobile md:text-display-lg font-bold text-text-primary tracking-tight">
+        La diferencia entre perder contratos y adjudicar de forma sistemática
+      </h2>
+      <p class="font-body text-body-lg text-text-secondary mt-3">
+        Las empresas tradicionales gastan cientos de horas hombre buscando en portales colapsados. Con Mandao, la oportunidad llega a ti precalificada.
+      </p>
+    </div>
+
+    <!-- Dos columnas comparativas (AEO & Decision-Making Architecture) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+      
+      <!-- Columna Izquierda: Cómo lo haces hoy (Modelo Manual) -->
+      <div class="p-8 rounded-xl bg-danger-soft/60 border border-red-200 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-red-200">
+            <div>
+              <span class="text-label-sm font-bold tracking-wider text-danger-text uppercase">El modelo manual</span>
+              <h3 class="font-headline text-headline-md font-bold text-red-950 mt-1">Cómo lo haces hoy</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-danger" aria-hidden="true">
+              <span class="material-symbols-outlined">close</span>
+            </div>
+          </div>
+
+          <ul class="space-y-5 text-body-md text-slate-700">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-red-200 text-danger flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" aria-hidden="true">✕</div>
+              <div>
+                <strong class="text-slate-900 block font-semibold">Excels desactualizados y dispersos</strong>
+                Equipos perdiendo hasta 25 horas semanales revisando portales de compras públicas con motores de búsqueda deficientes y filtros rotos.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-red-200 text-danger flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" aria-hidden="true">✕</div>
+              <div>
+                <strong class="text-slate-900 block font-semibold">Revisiones manuales de pliegos de 200 páginas</strong>
+                Ingenieros y abogados leyendo anexos técnicos interminables solo para descubrir tardíamente que no cumplían un requisito menor.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-red-200 text-danger flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" aria-hidden="true">✕</div>
+              <div>
+                <strong class="text-slate-900 block font-semibold">Riesgo de multas y plazos vencidos</strong>
+                Adendas que cambian fechas y condiciones a última hora sin que el equipo se entere, ocasionando ofertas descalificadas por no subsanar a tiempo.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-red-200/80 text-label-sm text-danger-text font-medium flex items-center gap-2">
+          <span class="material-symbols-outlined text-base">sentiment_dissatisfied</span>
+          <span>Resultado: Costos hundidos en formulación y menos del 12% de tasa de adjudicación.</span>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Con Mandao (Modelo Automatizado Inteligente) -->
+      <div class="p-8 rounded-xl bg-primary-container border-2 border-primary flex flex-col justify-between shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 transform translate-x-2 -translate-y-2">
+          <span class="bg-primary text-on-primary text-[11px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-bl-lg shadow-sm">
+            Ventaja Competitiva
+          </span>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-primary/20">
+            <div>
+              <span class="text-label-sm font-bold tracking-wider text-primary uppercase">Con Mandao</span>
+              <h3 class="font-headline text-headline-md font-bold text-primary mt-1">Automatización Inteligente</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined">check</span>
+            </div>
+          </div>
+
+          <ul class="space-y-5 text-body-md text-slate-800">
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" aria-hidden="true">✓</div>
+              <div>
+                <strong class="text-text-primary block font-semibold">Alertas automáticas en tiempo real</strong>
+                Notificaciones instantáneas vía WhatsApp y correo con las licitaciones estrictamente compatibles con tu capacidad financiera y técnica.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" aria-hidden="true">✓</div>
+              <div>
+                <strong class="text-text-primary block font-semibold">Control centralizado de oportunidades</strong>
+                Pipeline visual tipo Kanban con fechas de cierre, detección de adendas automáticas y estado de preparación de propuestas.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" aria-hidden="true">✓</div>
+              <div>
+                <strong class="text-text-primary block font-semibold">Cero errores en requisitos habilitantes</strong>
+                La IA audita pliegos, matrices de riesgos, pólizas y experiencia requerida antes de que inviertas un solo peso en armar la oferta.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-primary/20 text-label-sm text-primary font-bold flex items-center gap-2">
+          <span class="material-symbols-outlined text-base">trending_up</span>
+          <span>Resultado: +3.8x propuestas viables presentadas y 0 plazos vencidos por adendas.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+

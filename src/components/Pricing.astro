@@ -1,0 +1,198 @@
+---
+import { SITE } from '../config/site';
+
+const plans = [
+  {
+    name: 'Básico',
+    monthly: '$89.000',
+    annual: '$890.000',
+    annualEquiv: '~$74.167 / mes',
+    desc: 'Para pymes que licitan de vez en cuando y quieren dejar de buscar a mano.',
+    featured: false,
+    features: [
+      'Alertas diarias por UNSPSC, región y cuantía',
+      'Hasta 10 resúmenes de pliegos al mes',
+      'Entrega en 1 número de WhatsApp y 1 correo',
+      'Enlace al proceso en SECOP II',
+    ],
+  },
+  {
+    name: 'Pro',
+    monthly: '$149.000',
+    annual: '$1.490.000',
+    annualEquiv: '~$124.167 / mes',
+    desc: 'Para empresas que presentan ofertas todos los meses.',
+    featured: true,
+    features: [
+      'Alertas diarias sin límite según tu perfil',
+      'Hasta 30 resúmenes detallados de pliegos al mes',
+      'Entrega hasta a 3 números de WhatsApp y correos',
+      'Orden por presupuesto y fecha de cierre',
+      'Cambios de filtros y códigos cuando los necesites',
+    ],
+  },
+  {
+    name: 'Equipo',
+    monthly: '$249.000',
+    annual: '$2.490.000',
+    annualEquiv: '~$207.500 / mes',
+    desc: 'Para contratistas con varias líneas de negocio o un equipo comercial.',
+    featured: false,
+    features: [
+      'Todo lo incluido en el plan Pro',
+      'Hasta 80 resúmenes de pliegos al mes',
+      'Múltiples líneas de negocio o departamentos',
+      'Soporte prioritario por WhatsApp',
+    ],
+  },
+];
+---
+
+<section id="precios" class="py-20 md:py-26 bg-paper-deep border-b border-rule">
+  <div class="wrap">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <h2 class="h-section">
+          {SITE.trialDays} días gratis y después decides
+        </h2>
+        <p class="lead mt-3">
+          Precios en pesos colombianos, sin permanencia. Cancelas cualquier mes avisando por WhatsApp.
+        </p>
+      </div>
+
+      <div class="inline-flex items-center p-1 bg-sheet border border-rule-strong rounded self-start">
+        <button
+          type="button"
+          id="bill-monthly"
+          aria-pressed="true"
+          class="px-4 py-1.5 rounded text-[0.88rem] font-semibold bg-brand text-sheet cursor-pointer transition-colors"
+        >
+          Mensual
+        </button>
+        <button
+          type="button"
+          id="bill-annual"
+          aria-pressed="false"
+          class="px-4 py-1.5 rounded text-[0.88rem] font-semibold text-ink-soft hover:text-ink cursor-pointer transition-colors"
+        >
+          Anual <span class="font-mono text-[0.75rem] ml-1">(2 meses gratis)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mb-10 p-5 sm:p-6 bg-sheet border-l-4 border-signal border-y border-r border-rule-strong rounded-r flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <p class="font-mono text-[0.75rem] font-semibold uppercase tracking-wider text-signal">
+          Cupo fundador · {SITE.founderSlots} empresas
+        </p>
+        <p class="font-display font-semibold text-[1.28rem] text-ink mt-1">
+          Plan Pro congelado a {SITE.founderPrice} COP/mes durante 6 meses
+        </p>
+        <p class="text-[0.92rem] text-ink-soft mt-1">
+          Aplica después de la prueba de {SITE.trialDays} días, para las primeras {SITE.founderSlots} empresas que lo activen. A cambio te pido opinión sincera sobre el servicio.
+        </p>
+      </div>
+      <a href="#probar" class="btn btn-signal shrink-0">
+        Reservar cupo fundador
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      {plans.map((plan) => (
+        <article
+          class={`sheet p-6 sm:p-7 flex flex-col justify-between ${
+            plan.featured ? 'border-2 border-brand' : ''
+          }`}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-semibold text-[1.5rem] text-ink">{plan.name}</h3>
+              {plan.featured && (
+                <span class="font-mono text-[0.72rem] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-brand-soft text-brand">
+                  Recomendado
+                </span>
+              )}
+            </div>
+            <p class="mt-2 text-[0.93rem] text-ink-soft min-h-[2.8rem]">{plan.desc}</p>
+
+            <div class="mt-6 pb-5 border-b border-rule">
+              <div class="flex items-baseline gap-1.5">
+                <span
+                  class="font-mono font-semibold text-[2rem] tracking-tight text-ink"
+                  data-price-monthly={plan.monthly}
+                  data-price-annual={plan.annual}
+                >
+                  {plan.monthly}
+                </span>
+                <span class="text-[0.88rem] text-ink-muted" data-price-unit>
+                  COP / mes
+                </span>
+              </div>
+              <p class="mt-1 font-mono text-[0.78rem] text-brand h-5" data-price-note={plan.annualEquiv}>
+                Prueba de {SITE.trialDays} días sin costo
+              </p>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-[0.94rem] text-ink">
+              {plan.features.map((feat) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand font-bold mt-0.5">✓</span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <a
+              href={`#probar`}
+              class={`btn w-full ${plan.featured ? 'btn-primary' : 'btn-secondary'}`}
+            >
+              Probar {SITE.trialDays} días gratis
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-8 text-[0.9rem] text-ink-soft text-center">
+      Se paga por transferencia (Bancolombia, Nequi o llave Bre-B) o con link de pago Wompi (PSE o tarjeta). Te entrego cuenta de cobro con RUT actualizado para el documento soporte ante la DIAN.
+    </p>
+  </div>
+</section>
+
+<script>
+  const btnM = document.getElementById('bill-monthly');
+  const btnA = document.getElementById('bill-annual');
+  const priceEls = document.querySelectorAll<HTMLElement>('[data-price-monthly]');
+  const unitEls = document.querySelectorAll<HTMLElement>('[data-price-unit]');
+  const noteEls = document.querySelectorAll<HTMLElement>('[data-price-note]');
+
+  function setMode(annual: boolean) {
+    if (!btnM || !btnA) return;
+    btnM.setAttribute('aria-pressed', String(!annual));
+    btnA.setAttribute('aria-pressed', String(annual));
+
+    btnM.className = !annual
+      ? 'px-4 py-1.5 rounded text-[0.88rem] font-semibold bg-brand text-sheet cursor-pointer transition-colors'
+      : 'px-4 py-1.5 rounded text-[0.88rem] font-semibold text-ink-soft hover:text-ink cursor-pointer transition-colors';
+    btnA.className = annual
+      ? 'px-4 py-1.5 rounded text-[0.88rem] font-semibold bg-brand text-sheet cursor-pointer transition-colors'
+      : 'px-4 py-1.5 rounded text-[0.88rem] font-semibold text-ink-soft hover:text-ink cursor-pointer transition-colors';
+
+    priceEls.forEach((el) => {
+      el.textContent = annual ? el.dataset.priceAnnual || '' : el.dataset.priceMonthly || '';
+    });
+    unitEls.forEach((el) => {
+      el.textContent = annual ? 'COP / año (paga 10, lleva 12)' : 'COP / mes';
+    });
+    noteEls.forEach((el) => {
+      el.textContent = annual
+        ? `Equivale a ${el.dataset.priceNote} · ahorras 16,7%`
+        : 'Prueba de 7 días sin costo';
+    });
+  }
+
+  btnM?.addEventListener('click', () => setMode(false));
+  btnA?.addEventListener('click', () => setMode(true));
+</script>

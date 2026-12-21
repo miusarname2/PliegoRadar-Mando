@@ -1,0 +1,218 @@
+---
+const examples = [
+  {
+    id: 'dotaciones',
+    tab: 'Dotaciones y Ferretería',
+    ref: 'SA-MC-2027-019',
+    unspsc: '4618 · 5310 · 2711',
+    entity: 'Empresa de Servicios Públicos · Santander',
+    title: 'Suministro de dotación industrial, calzado de seguridad y herramienta menor',
+    budget: '$184.500.000 COP',
+    deadline: '22 Ene 2027 · 4:00 p. m.',
+    modality: 'Selección abreviada, menor cuantía',
+    waSummary: [
+      'Entidad: Empresa de Servicios Públicos (Bucaramanga, Santander).',
+      'Objeto: Suministro de 120 kits de dotación industrial, botas dieléctricas y herramienta manual.',
+      'Presupuesto: $184.500.000 COP (entrega en 30 días calendario).',
+      'Cierre ofertas: Viernes 22 de enero · 4:00 p. m.',
+      'Revisar primero: Pide ficha técnica de calzado con norma ASTM y experiencia acreditada de 1 contrato ≥ 50% del presupuesto.',
+    ],
+    checklist: [
+      'Códigos UNSPSC 4618 (EPP) y 2711 (herramientas).',
+      'Cuantía dentro del rango configurado ($50M a $500M).',
+      'Plazo de entrega: 30 días calendario en bodega central.',
+    ],
+  },
+  {
+    id: 'obras',
+    tab: 'Obras y Mantenimiento',
+    ref: 'LP-OB-2027-042',
+    unspsc: '7210 · 7214 · 7215',
+    entity: 'Alcaldía Municipal · Antioquia',
+    title: 'Mantenimiento locativo, cubierta y redes eléctricas de institución educativa',
+    budget: '$412.000.000 COP',
+    deadline: '28 Ene 2027 · 5:00 p. m.',
+    modality: 'Selección abreviada, obra pública',
+    waSummary: [
+      'Entidad: Secretaría de Infraestructura Municipal (Antioquia).',
+      'Objeto: Cambio de cubierta metálica, pintura general y adecuación eléctrica en sede rural.',
+      'Presupuesto: $412.000.000 COP (plazo de ejecución: 3 meses).',
+      'Cierre ofertas: Jueves 28 de enero · 5:00 p. m.',
+      'Revisar primero: Visita técnica no obligatoria el 20 de enero; exige residente de obra ingeniero civil con tarjeta vigente.',
+    ],
+    checklist: [
+      'Códigos UNSPSC 7210 (mantenimiento de edificios) y 7215.',
+      'Garantía de seriedad del 10 % del valor oficial.',
+      'El enlace lleva al expediente en SECOP II, con los anexos.',
+    ],
+  },
+  {
+    id: 'medicos',
+    tab: 'Insumos Médicos',
+    ref: 'MC-SAL-2027-088',
+    unspsc: '4214 · 4218',
+    entity: 'E.S.E. Hospital Regional · Bogotá D.C.',
+    title: 'Adquisición de insumos médico-quirúrgicos y material de curación',
+    budget: '$96.800.000 COP',
+    deadline: '19 Ene 2027 · 3:00 p. m.',
+    modality: 'Mínima o menor cuantía, suministro',
+    waSummary: [
+      'Entidad: E.S.E. Hospital Regional (Bogotá D.C.).',
+      'Objeto: Suministro de guantes de nitrilo, jeringas, gasas estériles y material descartable.',
+      'Presupuesto: $96.800.000 COP (entregas parciales trimestrales).',
+      'Cierre ofertas: Martes 19 de enero · 3:00 p. m.',
+      'Revisar primero: Exige registro sanitario INVIMA vigente por cada ítem y vida útil mínima de 18 meses.',
+    ],
+    checklist: [
+      'Códigos UNSPSC 4214 (suministros clínicos) y 4218.',
+      'Cierra en pocos días: conviene empezar a reunir los registros INVIMA ya.',
+      'Se reenvía tal cual a quien cotiza en tu empresa.',
+    ],
+  },
+];
+---
+
+<section id="ejemplos" class="py-20 md:py-28 bg-brand-dark text-sheet border-b border-brand-border">
+  <div class="wrap">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[0.78rem] font-semibold uppercase tracking-wider text-[#a9bddb]">
+          Ejemplos
+        </p>
+        <h2 class="h-section !text-sheet mt-3">
+          Así se ve un resumen, por sector
+        </h2>
+        <p class="mt-3 text-[0.95rem] text-[#a9bddb] max-w-xl">
+          Las entidades, referencias y montos de estos ejemplos son inventados para ilustrar el formato. Tus resúmenes salen de procesos reales de SECOP II.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Ejemplos por sector">
+        {examples.map((ex, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-sector-tab={ex.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class={`px-3.5 py-2 rounded text-[0.88rem] font-semibold border transition-colors cursor-pointer ${
+              i === 0
+                ? 'bg-sheet text-ink border-sheet'
+                : 'bg-brand-card text-sheet/80 border-brand-border hover:text-sheet hover:border-sheet/40'
+            }`}
+          >
+            {ex.tab}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {examples.map((ex, i) => (
+      <div
+        data-sector-panel={ex.id}
+        class={`${i === 0 ? 'grid' : 'hidden'} grid-cols-1 lg:grid-cols-12 gap-8 items-start`}
+      >
+        <div class="lg:col-span-6 bg-brand-card border border-brand-border rounded-md p-6">
+          <div class="flex items-center justify-between pb-3.5 border-b border-brand-border">
+            <span class="font-mono text-[0.76rem] uppercase tracking-wider text-[#a9bddb]">
+              Mensaje de WhatsApp · 7:30 a. m.
+            </span>
+            <span class="font-mono text-[0.76rem] text-sheet/60">{ex.ref}</span>
+          </div>
+
+          <div class="mt-5 bg-[#e7f7df] text-[#142018] rounded-[4px_12px_12px_12px] p-5 text-[0.92rem] leading-relaxed">
+            <div class="flex items-center justify-between text-[0.78rem] mb-2.5">
+              <strong class="text-[#0b6b53]">Mandao</strong>
+              <span class="font-mono text-[#52695b]">7:31 a. m. ✓✓</span>
+            </div>
+            <p class="font-bold text-[0.98rem] mb-2">{ex.title}</p>
+            <ul class="space-y-1.5 text-[0.89rem]">
+              {ex.waSummary.map((line) => (
+                <li>• {line}</li>
+              ))}
+            </ul>
+            <p class="mt-3 pt-2.5 border-t border-[#c6dfb9] font-semibold text-[#0b6b53] text-[0.86rem]">
+              → Abrir el proceso en SECOP II
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 sheet p-6 sm:p-7 text-ink">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-rule">
+            <span class="font-mono text-[0.76rem] font-semibold uppercase tracking-wider text-signal">
+              Por qué te llegó
+            </span>
+            <span class="font-mono text-[0.76rem] text-ink-muted">UNSPSC: {ex.unspsc}</span>
+          </div>
+
+          <p class="text-[0.88rem] text-ink-soft mt-4">{ex.entity}</p>
+          <h3 class="font-display font-semibold text-[1.35rem] leading-snug mt-1 text-ink">
+            {ex.title}
+          </h3>
+
+          <dl class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-y border-rule text-[0.9rem]">
+            <div>
+              <dt class="text-[0.76rem] text-ink-muted uppercase font-mono">Cuantía oficial</dt>
+              <dd class="font-mono font-semibold text-ink mt-0.5">{ex.budget}</dd>
+            </div>
+            <div>
+              <dt class="text-[0.76rem] text-ink-muted uppercase font-mono">Fecha límite</dt>
+              <dd class="font-mono font-semibold text-signal mt-0.5">{ex.deadline}</dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-[0.76rem] text-ink-muted uppercase font-mono">Modalidad</dt>
+              <dd class="font-medium text-ink mt-0.5">{ex.modality}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-5">
+            <p class="font-mono text-[0.75rem] uppercase tracking-wider text-ink-muted mb-2.5">
+              Por qué pasó el filtro
+            </p>
+            <ul class="space-y-2 text-[0.92rem] text-ink-soft">
+              {ex.checklist.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand font-bold mt-0.5">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[0.84rem] text-ink-muted">Se lee en un minuto</span>
+            <a href="#probar" class="link-underline text-[0.92rem]">
+              Quiero esto para mi sector →
+            </a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-sector-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-sector-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.sectorTab;
+      tabs.forEach((t) => {
+        const active = t.dataset.sectorTab === target;
+        t.setAttribute('aria-selected', String(active));
+        t.className = active
+          ? 'px-3.5 py-2 rounded text-[0.88rem] font-semibold border transition-colors cursor-pointer bg-sheet text-ink border-sheet'
+          : 'px-3.5 py-2 rounded text-[0.88rem] font-semibold border transition-colors cursor-pointer bg-brand-card text-sheet/80 border-brand-border hover:text-sheet hover:border-sheet/40';
+      });
+      panels.forEach((p) => {
+        if (p.dataset.sectorPanel === target) {
+          p.classList.remove('hidden');
+          p.classList.add('grid');
+        } else {
+          p.classList.add('hidden');
+          p.classList.remove('grid');
+        }
+      });
+    });
+  });
+</script>

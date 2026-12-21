@@ -1,0 +1,59 @@
+---
+interface Props {
+  variant?: 'light' | 'dark' | 'mark';
+  size?: 'sm' | 'md';
+}
+
+const { variant = 'light', size = 'md' } = Astro.props;
+const iconDim = size === 'sm' ? 30 : 34;
+const isDark = variant === 'dark';
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <svg
+    width={iconDim}
+    height={iconDim}
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <rect width="48" height="48" rx="10" fill={isDark ? '#ffffff' : '#1b3a6b'} />
+    <path
+      d="M13 10.5C13 9.67 13.67 9 14.5 9H27.2L35 16.8V37.5C35 38.33 34.33 39 33.5 39H14.5C13.67 39 13 38.33 13 37.5V10.5Z"
+      stroke={isDark ? '#1b3a6b' : '#ffffff'}
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M27 9.2V16.8H34.8"
+      stroke={isDark ? '#1b3a6b' : '#ffffff'}
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M17.5 27.5A7.5 7.5 0 0 1 25 35"
+      stroke={isDark ? '#6B9080' : '#b4c6e2'}
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M17.5 21.8A13.2 13.2 0 0 1 30.7 35"
+      stroke={isDark ? '#1b3a6b' : '#ffffff'}
+      stroke-width="2.1"
+      stroke-linecap="round"
+    />
+    <circle cx="18.2" cy="34.2" r="2.6" fill="#bf3a1d" />
+  </svg>
+
+  {variant !== 'mark' && (
+    <span
+      class={`font-display font-bold tracking-[-0.025em] leading-none ${
+        size === 'sm' ? 'text-[1.25rem]' : 'text-[1.42rem]'
+      } ${isDark ? 'text-sheet' : 'text-ink'}`}
+    >
+      Manda<span class={isDark ? 'text-[#a9bddb]' : 'text-brand'}>o</span>
+    </span>
+  )}
+</span>

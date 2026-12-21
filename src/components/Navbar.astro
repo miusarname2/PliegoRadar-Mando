@@ -1,0 +1,83 @@
+---
+import Logo from './Logo.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const waNavbar = buildWhatsAppUrl(
+  'Hola, quiero recibir una muestra de alertas diarias de SECOP II con Mandao para mi empresa.'
+);
+---
+
+<header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-rule">
+  <div class="wrap h-16 flex items-center justify-between gap-6">
+    <a href="/" aria-label="Mandao — Inicio">
+      <Logo variant="light" />
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-[0.94rem] font-medium text-ink-soft" aria-label="Navegación principal">
+      <a href="/#como-funciona" class="hover:text-ink transition-colors">Cómo funciona</a>
+      <a href="/#ejemplos" class="hover:text-ink transition-colors">Ejemplos</a>
+      <a href="/#precios" class="hover:text-ink transition-colors">Precios</a>
+      <a href="/#preguntas" class="hover:text-ink transition-colors">Preguntas</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a
+        href={waNavbar}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-block link-underline text-[0.93rem]"
+      >
+        WhatsApp
+      </a>
+
+      <a href="/#probar" class="btn btn-primary !py-2 !px-4 !text-[0.92rem]">
+        Probar {SITE.trialDays} días
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden p-1.5 rounded border border-rule-strong text-ink hover:bg-paper-deep"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-rule bg-paper px-5 py-4 space-y-3">
+    <a href="/#como-funciona" class="block py-1 font-medium text-ink-soft hover:text-ink">Cómo funciona</a>
+    <a href="/#ejemplos" class="block py-1 font-medium text-ink-soft hover:text-ink">Ejemplos</a>
+    <a href="/#precios" class="block py-1 font-medium text-ink-soft hover:text-ink">Precios</a>
+    <a href="/#preguntas" class="block py-1 font-medium text-ink-soft hover:text-ink">Preguntas</a>
+    <div class="pt-3 border-t border-rule flex flex-col gap-2.5">
+      <a href={waNavbar} target="_blank" rel="noopener noreferrer" class="btn btn-secondary w-full">
+        Pedir muestra por WhatsApp
+      </a>
+      <a href="/#probar" class="btn btn-primary w-full">
+        Activar {SITE.trialDays} días gratis
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('hidden');
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

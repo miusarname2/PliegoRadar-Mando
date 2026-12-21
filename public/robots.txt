@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pliegos.mandao.com/sitemap.xml
