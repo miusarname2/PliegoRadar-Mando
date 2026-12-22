@@ -7,9 +7,8 @@ export const SITE = {
   siteUrl: 'https://mandao.com.co',
   email: 'oscar@mandao.com.co',
 
-  // TODO: WhatsApp real, formato internacional sin "+" ni espacios (ej: '573151234567')
-  whatsappNumber: '573000000000',
-  whatsappDisplay: '+57 300 000 0000',
+  whatsappNumber: '573028439871',
+  whatsappDisplay: '+57 302 843 9871',
 
   calUrl: 'https://cal.com/mandao-oscarm/15min',
 
